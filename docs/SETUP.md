@@ -1,5 +1,7 @@
 # Merciless, Complete Setup Guide
 
+> **Retired on 6 July 2026, and offline.** This is how the last build was set up. Follow it only if Krish revives the product. See [NOW.md](../NOW.md).
+
 Reproduce the entire Merciless stack from scratch. Follow top-to-bottom.
 
 ---
@@ -46,7 +48,7 @@ npm install
 
 ### 2.2 Apply migrations
 
-Four migrations live in `supabase/migrations/`, applied in timestamp order:
+Seven migrations live in `supabase/migrations/`, applied in timestamp order:
 
 | File | Purpose |
 |---|---|
@@ -65,11 +67,11 @@ supabase db push
 
 …or paste each `.sql` file into Supabase Studio's SQL Editor in order.
 
-> If neither CLI option is available (e.g., no local CLI), apply via the Supabase Management API following the pattern in `~/.claude/projects/.../memory/reference_supabase_management_api.md`.
+> If neither option is available, apply each file through the Supabase Management API.
 
 ### 2.3 Deploy edge functions
 
-All app functions deploy with `--no-verify-jwt`. The auth-required functions (`natal-chart`, `daily-reading`, `oracle`, `create-checkout`) verify the JWT internally; the demo, transcribe, webhook, and track functions are intentionally anonymous (rate-limited at the DB layer or signature-verified). The `verify_jwt` flags in `supabase/config.toml` match this.
+All app functions deploy with `--no-verify-jwt`. The auth-required functions (`natal-chart`, `daily-reading`, `oracle`, `create-checkout`) verify the JWT internally; the demo, transcribe, webhook, and track functions are intentionally anonymous (rate-limited at the DB layer or signature-verified). `offer-admin` and `send-notifications` check their own secret header. In `supabase/config.toml` the four auth-required functions carry `verify_jwt = true`, which the flag above overrides.
 
 ```bash
 supabase functions deploy natal-chart      --no-verify-jwt --project-ref <PROJECT_REF>
@@ -80,6 +82,10 @@ supabase functions deploy stripe-webhook   --no-verify-jwt --project-ref <PROJEC
 supabase functions deploy demo-reading     --no-verify-jwt --project-ref <PROJECT_REF>
 supabase functions deploy transcribe-date  --no-verify-jwt --project-ref <PROJECT_REF>
 supabase functions deploy track            --no-verify-jwt --project-ref <PROJECT_REF>
+# Added later on 30 May 2026
+for f in synastry transit-timeline tts offer offer-admin capture-lead lead-unsubscribe send-notifications; do
+  supabase functions deploy "$f" --no-verify-jwt --project-ref <PROJECT_REF>
+done
 ```
 
 | Function | `verify_jwt` | Notes |
@@ -122,6 +128,11 @@ supabase secrets set ATTRIBUTION_INGEST_URL=https://gojpffsrxybbpbdzzrvs.supabas
 | `STRIPE_PUBLISHABLE_KEY` | (optional, currently informational) |
 | `STRIPE_WEBHOOK_SECRET` | `stripe-webhook` |
 | `STRIPE_PRICE_ID` | `create-checkout` (falls back to a hardcoded value if absent) |
+| `STRIPE_PREMIUM_PRICE_ID`, `STRIPE_COUPLE_PRICE_ID` | `create-checkout`, Premium and couple tiers |
+| `FLEET_ADMIN_SECRET` | `offer-admin` |
+| `CRON_SECRET` | `send-notifications` |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | `send-notifications` (web push) |
+| `RESEND_API_KEY` | `send-notifications` (email) |
 | `ATTRIBUTION_INGEST_SECRET` | `track`, `create-checkout`, `stripe-webhook` (the only warehouse credential the app holds). If unset, `forwardEvent` logs a warning and skips the emit; user flows are unaffected. |
 | `ATTRIBUTION_INGEST_URL` | `_shared/attribution.ts` (optional). Defaults to `https://gojpffsrxybbpbdzzrvs.supabase.co/functions/v1/ingest-attribution`. |
 | `SUPABASE_URL` | Auto-provided by Supabase |
@@ -263,7 +274,7 @@ The repo's `vercel.json` is preconfigured:
 - `www.merciless.app` to `merciless.app` 301 redirect.
 - Security headers: HSTS preload, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`.
 - Long-cache immutable on `/assets/*` and `/signs/*`.
-- SPA rewrite (excludes `/api/`, `/assets/`, `/signs/`, `sitemap.xml`, `robots.txt`).
+- One rewrite per app route to `/`, plus rewrites that send `/v`, `/og`, `/astrology` and `/compatibility` to `api/`. A new app route needs its own rewrite.
 
 The repo also serves two product-truth files the fleet sells from: `public/offer.json` (single machine-readable source of the offer) and `public/llms.txt` (the agent entry point).
 

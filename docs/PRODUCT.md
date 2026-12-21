@@ -1,5 +1,9 @@
 # Merciless: Product, ICP, GTM and Sales Anchors
 
+> **Retired on 6 July 2026, and offline.** Do not sell, call or restart anything described here; only Krish can revive it. See [NOW.md](../NOW.md).
+>
+> This describes an earlier build of 30 May 2026. Later that day the work made the full daily reading, its actions, transits and share cards free, added a $17 Premium tier and a $9 couple unlock, and added eight edge functions. The current account of the last build is the [README](../README.md); where they differ, the code and the README are right.
+
 > Source of truth for sales and marketing AI agents. Every section is written so an agent can copy a passage verbatim into a DM, ad, landing variation, email, or call script and have it land.
 >
 > Machine-readable companion: `public/offer.json` is the single structured source the fleet sells from. This document is the narrative version. When the two ever disagree, `offer.json` wins and this file is stale.
