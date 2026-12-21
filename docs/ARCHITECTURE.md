@@ -1,5 +1,9 @@
 # Merciless, Technical Architecture
 
+> **Retired on 6 July 2026, and offline.** Do not sell, call or restart anything described here; only Krish can revive it. See [NOW.md](../NOW.md).
+>
+> This describes an earlier build of 30 May 2026. Later that day the work made the full daily reading, its actions, transits and share cards free, added a $17 Premium tier and a $9 couple unlock, and added eight edge functions. The current account of the last build is the [README](../README.md); where they differ, the code and the README are right.
+
 ---
 
 ## 1. System overview

@@ -1,8 +1,10 @@
 # Merciless
 
-**Brutally honest astrology, backed by your actual natal chart.**
+> **Retired on 6 July 2026, and offline.** Do not sell, promote or restart it; only Krish can revive it. Checked on 2026-12-21: `merciless.app` answers "deployment not found", and none of the edge functions tried on the app's Supabase project exist any more. `merciless.vercel.app` is somebody else's site. What this product would have to achieve if it came back is in [docs/NORTH_STAR.md](docs/NORTH_STAR.md); where it stands is in [NOW.md](NOW.md).
+>
+> Everything below describes the last build, 30 May 2026, as the code stands.
 
-Live: [merciless.app](https://merciless.app)
+**Brutally honest astrology, backed by your actual natal chart.**
 
 Merciless is a subscription astrology SaaS. It computes a real natal chart from a user's exact birth data, runs today's transits against that chart, and delivers an AI-generated daily reading that does not hedge. No sun-sign generalizations. No therapy language. No comfort. Just what the chart says.
 
@@ -18,12 +20,15 @@ Visitors can prove the product to themselves in under 30 seconds: speak or type 
 |---|---|---|
 | Voice/text demo reading (speak your birth date, get a brutal headline from a real date-only chart) | Landing page | Free / unauthenticated |
 | Daily brutal headline (1 line) | `/reading` | Free |
-| Full daily reading (150-200 words, chart-evidenced) | `/reading` | Pro |
-| 3 difficulty-rated Stoic actions per day | `/reading` | Pro |
-| Today's active transits vs. natal chart | `/reading` | Pro |
-| The Oracle (multi-turn AI as your chart personified) | `/oracle` | Pro |
-| Full natal chart viewer (planets, houses, aspects) | `/chart` | Pro |
-| Shareable 9:16 PNG cards (TikTok/IG/Twitter format) | `/reading` | Pro |
+| Full daily reading (150-200 words, chart-evidenced) | `/reading` | Free |
+| 3 difficulty-rated Stoic actions per day | `/reading` | Free |
+| Today's active transits vs. natal chart | `/reading` | Free |
+| The Oracle (multi-turn AI as your chart personified, with voice output) | `/oracle` | Pro |
+| Full natal chart viewer (interactive wheel, planets, houses, aspects, transit scrub) | `/chart` | Pro |
+| Shareable 9:16 PNG cards (TikTok/IG/Twitter format) | `/reading` | Free |
+| Two-chart compatibility verdict (synastry) | Landing page | Free / unauthenticated |
+| Public verdict pages, sign pages and compatibility pages | `/v/:slug`, `/astrology/:sign`, `/compatibility/:pair` | Public |
+| Push and weekly email, by consent | `/settings` | Signed-in users |
 | Voice-first onboarding (Whisper-transcribed birth date) | `/onboarding` | All users |
 | City autocomplete with lat/lng resolution | `/onboarding` | All users |
 
@@ -45,7 +50,7 @@ Labelled approximate, and NOT part of the arc-minute guarantee: the mean Lunar N
 
 When birth time or place is unknown, the angles and houses are OMITTED, never fabricated. The date-only demo returns the Sun (sign and degree), the Moon (with `moon_sign` set to null when the date crosses a sign boundary), and the sharpest aspect among the slow bodies.
 
-Longitudes are tropical, apparent, referred to the true ecliptic and equinox of date, so they match what astro.com prints. The shared engine powers `natal-chart`, `daily-reading` (transits), and `demo-reading`.
+Longitudes are tropical, apparent, referred to the true ecliptic and equinox of date, so they match what astro.com prints. The shared engine powers `natal-chart`, `daily-reading` (transits), `demo-reading`, `synastry`, `transit-timeline` and `send-notifications`.
 
 ---
 
@@ -53,7 +58,7 @@ Longitudes are tropical, apparent, referred to the true ecliptic and equinox of 
 
 - **Differentiation that's unmistakable.** Co-Star is vague. Chani is gentle. The Pattern is mood-board. Merciless is the only voice in the category that says *what is*, with chart evidence you can verify to the arc-minute.
 - **Try-before-you-buy on the landing page.** No signup required to feel the product: a 30-second voice demo with per-fingerprint rate limiting and a global daily LLM budget cap protecting unit economics.
-- **Built for virality.** Every Pro reading exports a 9:16 share card with the brutal headline locked in brand colors, designed to be screenshotted into TikTok / IG Stories / X.
+- **Built for virality.** Every reading exports a 9:16 share card with the brutal headline locked in brand colors, designed to be screenshotted into TikTok / IG Stories / X.
 - **$4.99/mo price = under-$3 CAC works.** Shareable hooks plus voice demo plus low-friction onboarding target a sub-$3 CAC and a 10:1 LTV:CAC.
 - **Agent-ready architecture.** Every edge function is a JSON API with stable response contracts. Sales and marketing AI agents can plug into the same APIs the app uses, and a first-party attribution spine ties every signup and dollar back to the campaign that drove it.
 
@@ -63,7 +68,7 @@ See [docs/PRODUCT.md](docs/PRODUCT.md) for the full ICP, positioning, sales anch
 
 ## For AI agents (machine-readable product truth)
 
-The fleet sells and markets from these files, not from this README:
+Before retirement the fleet sold from these files. No agent should sell from them now:
 
 | Source | What it is |
 |--------|------------|
@@ -71,7 +76,7 @@ The fleet sells and markets from these files, not from this README:
 | [public/llms.txt](public/llms.txt) | The agent entry point. A short, plain-text brief that points to offer.json and states the honesty constraints. |
 | [docs/AGENT_BRIEFING.md](docs/AGENT_BRIEFING.md) | The deeper agent briefing: how to call the APIs, attribution tagging, and brand-voice rules. |
 
-Both `offer.json` and `llms.txt` are served at the domain root (`https://merciless.app/offer.json`, `https://merciless.app/llms.txt`).
+Both were served at the domain root and are offline with the site. They still say the product is live; this README and `NOW.md` are right.
 
 **Trust constraints.** Say "accurate to the arc-minute" and "verify it against any calculator". Do NOT claim Chiron or the lunar node are arc-minute exact. Do NOT invent ratings or user counts: there is no aggregate rating and no social-proof headcount on this product, and none may be reintroduced.
 
@@ -121,8 +126,12 @@ Migrations: `20260530120000_phase2_entitlement_hardening.sql` (entitlement harde
 
 | Tier | Price | What's included |
 |------|-------|-----------------|
-| Free | $0 | Voice demo (landing), daily brutal headline, natal chart calculation |
-| Pro | $4.99 / month | Full reading, Stoic actions, transit analysis, The Oracle (unlimited), full chart viewer, share cards |
+| Free | $0 | Voice demo (landing), the full daily reading with actions and transits, share cards, natal chart calculation |
+| Pro | $4.99 / month | The Oracle and the full chart viewer |
+| Premium | $17 / month | Sold as Pro plus voice Oracle, memory and unlimited synastry |
+| Couple unlock | $9 once | A `create-checkout` tier |
+
+The app checks one thing, an active subscription, so Pro and Premium open the same screens in the code.
 
 - **Stripe account:** `mindmaker_llc`
 - **Stripe Product:** `prod_UHoQV8ymZNk4Um`
@@ -169,7 +178,7 @@ Required client env vars (`.env.local` and Vercel):
 | `VITE_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key (`pk_live_...`) |
 | `VITE_STRIPE_PRICE_ID` | Stripe price ID for Pro |
 
-Server-side secret of note: `ATTRIBUTION_INGEST_SECRET` (the warehouse ingest credential used by the `track` and `stripe-webhook` functions).
+The full server-side list is in [docs/SETUP.md](docs/SETUP.md). Secret of note: `ATTRIBUTION_INGEST_SECRET` (the warehouse ingest credential used by the `track` and `stripe-webhook` functions).
 
 See [docs/SETUP.md](docs/SETUP.md) for the full reproducible setup including Supabase secrets, edge function deployment, Stripe webhook configuration, and Vercel deploy.
 
@@ -185,25 +194,27 @@ merciless/
 │   │   ├── Landing.tsx             Hero + voice demo (TryMeSection) + CTA
 │   │   ├── AuthCallback.tsx        Email confirmation redirect handler
 │   │   ├── Onboarding.tsx          3-step birth-data flow with voice + geocoding
-│   │   ├── Reading.tsx             Daily reading (free headline / pro full)
+│   │   ├── Reading.tsx             Daily reading (full and free), Pro and Premium offers
 │   │   ├── Oracle.tsx              Pro-only Oracle chat
 │   │   ├── Chart.tsx               Pro-only natal chart viewer
 │   │   ├── Settings.tsx            Account, subscription, birth data
 │   │   └── NotFound.tsx
 │   ├── components/                 AppNav, AuthModal, DemoResultCard, DemoShareCard,
 │   │                               ErrorBoundary, OracleChat, PlanetTable, ShareCard,
-│   │                               SignBadge, StarfieldBg, StoicActionCard, TransitBadge,
-│   │                               TryMeSection, VoiceDateInput
+│   │                               SignBadge, StarfieldBg, StoicActionCard, SynastrySection,
+│   │                               TransitBadge, TryMeSection, VoiceDateInput, ChartWheel
 │   ├── hooks/                      useDailyReading, useGeocoding, useNatalChart,
 │   │                               useOracle, useSubscription
 │   ├── lib/
 │   │   ├── astrology.ts            Zodiac constants, glyphs, intensity labels
 │   │   ├── attribution.ts          First-party mcl_cid + first-touch capture + funnel emit
+│   │   ├── push.ts                 Web push subscription
 │   │   ├── signAssets.ts           Sign to image asset map (.webp)
 │   │   ├── stripe.ts               Stripe client, checkout session creation
 │   │   └── supabase.ts             Typed client, auth helpers, error extractor
 │   └── types/
 │       └── supabase.ts             Generated Database types (source of truth)
+├── api/                              Vercel edge pages: verdicts, share images, sign and compatibility pages
 ├── supabase/
 │   ├── functions/
 │   │   ├── _shared/
@@ -221,12 +232,23 @@ merciless/
 │   │   ├── transcribe-date/        Anon; capped Whisper + GPT-4o-mini date parse
 │   │   ├── create-checkout/        JWT-auth; Stripe checkout + attribution stamping
 │   │   ├── stripe-webhook/         Stripe-signed; subscription lifecycle + idempotency
-│   │   └── track/                  Anon; funnel events forwarded to the OS warehouse
+│   │   ├── track/                  Anon; funnel events forwarded to the OS warehouse
+│   │   ├── synastry/               Anon, capped; two-chart verdict
+│   │   ├── transit-timeline/       Anon; weekly transit frames for the chart wheel
+│   │   ├── tts/                    Anon, capped; speaks an Oracle line
+│   │   ├── offer/                  Anon; offer.json merged with fleet overrides
+│   │   ├── offer-admin/            Secret header; writes offer overrides
+│   │   ├── capture-lead/           Anon, capped; consented demo leads
+│   │   ├── lead-unsubscribe/       Token link; opts a lead out
+│   │   └── send-notifications/     Cron secret; push, weekly email, lead emails
 │   ├── migrations/
 │   │   ├── 20260406000000_initial_schema.sql
 │   │   ├── 20260424120000_demo_rate_limit.sql
 │   │   ├── 20260530120000_phase2_entitlement_hardening.sql
-│   │   └── 20260530130000_stripe_idempotency.sql
+│   │   ├── 20260530130000_stripe_idempotency.sql
+│   │   ├── 20260530140000_public_verdicts.sql
+│   │   ├── 20260530150000_fleet_offer.sql
+│   │   └── 20260530160000_retention_and_leads.sql
 │   └── config.toml
 ├── public/
 │   ├── offer.json                  Machine-readable product/offer truth (fleet polls this)
@@ -260,9 +282,7 @@ For machine consumption, see [public/offer.json](public/offer.json) and [public/
 
 | Resource | URL / ID |
 |----------|----------|
-| Live app | https://merciless.app |
-| Machine-readable offer | https://merciless.app/offer.json |
-| Agent entry point | https://merciless.app/llms.txt |
+| App domain (offline, 2026-12-21) | `merciless.app` |
 | GitHub | https://github.com/krishanraja/merciless |
 | Vercel project | `prj_dOqUt1MgtzJrSDSA99d7lAxuqKky` |
 | Supabase project ref | `cgkcplcamsijghalintq` |

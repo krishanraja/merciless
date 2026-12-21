@@ -1,5 +1,7 @@
 # Merciless Design System
 
+> **Retired on 6 July 2026, and offline.** Kept as the record of the last build. See [NOW.md](../NOW.md).
+
 The visual system is engineered to support the brand's tonal claim: *direct, evidenced, unflinching.* Black + gold + violet, a single sans family, sharp typographic rhythm, generous tracking on labels.
 
 ---

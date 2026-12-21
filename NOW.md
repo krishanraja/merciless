@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/merciless
 product: Merciless
-as_of: 2026-10-23
+as_of: 2026-12-21
 head: c3209b3
 lifecycle: archived
 production_url: none
@@ -22,26 +22,29 @@ A brutally honest astrology app built on a real natal chart. Retired from the OS
 
 Nobody right now. It is retired.
 
-## Where it is right now (as of 2026-10-23)
+## Where it is right now (as of 2026-12-21)
 
-<!-- north-star-state {"week_of": "2026-10-26", "week_target": 1, "current": null, "current_as_of": null, "current_source": null, "urgency": null, "urgency_reason": "paused by Krish"} --> **North Star number: paused.** Merciless is retired. If Krish revives it, the target is to pay for itself within three months of that date.
+<!-- north-star-state {"week_of": "2026-12-21", "week_target": 1, "current": null, "current_as_of": null, "current_source": null, "urgency": null, "urgency_reason": "paused by Krish"} --> **North Star number: paused.** Merciless is retired. If Krish revives it, the target is to pay for itself within three months of that date.
 
-Lifecycle: archived. The detail is in `README.md`.
+Lifecycle: archived. Checked on 2026-12-21: `merciless.app` answers "deployment not found", and the seven edge functions tried return "not found". The code is kept as it was on 30 May 2026; `README.md` describes it.
 
 ## What changed recently
 
-- 2026-10-23 **The North Star now has a number, a weekly ladder and an urgency rating.** Ruling (Krish, 2026-10-23): every repository chases one aggressive number on a weekly ladder, and urgency U1 to U5 sets how hard it pushes. The number is in `docs/NORTH_STAR.md`; contract: ai-harness `contract/north-star-metric.md`.
+- 2026-12-21 **The documents now say Merciless is retired before anything else.** The README called it live and the agent briefing told agents to sell it, five months after it was retired. An agent reading either would have sent people to a dead site.
 
 ## What is next and what is waiting on Krish
 
-- Measure the North Star number and record it on the first line under "Where it is right now".
-- North Star check (2026-10-23): holds.
+- Next: nothing. Krish alone can revive Merciless. If they do, a session starts with `docs/SETUP.md`, and the proof is `merciless.app` serving the app again.
+- North Star check (2026-12-21): holds.
 
 ## Read next
 
-- `docs/NORTH_STAR.md`: the North Star, its number and its weekly ladder.
-- `README.md`: what this repository is and how it runs.
+- `docs/NORTH_STAR.md`: what a revived Merciless would have to achieve. Paused.
+- `README.md`: the last build, its tiers and its code.
+- `docs/SETUP.md`: how to stand it up again.
 
 ## Do not trust
 
-Nothing at the moment.
+- `public/offer.json` and `public/llms.txt`: they say the product is live. Retired 2026-07-06; this file replaces them on status.
+- `docs/PRODUCT.md`, `docs/AGENT_BRIEFING.md`, `docs/API.md`, `docs/ARCHITECTURE.md`: written before the last changes of 30 May 2026. `README.md` and the code replace them on tiers and functions.
+- `merciless.vercel.app`: not this product. An unrelated site holds that address.
