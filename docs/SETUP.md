@@ -56,6 +56,9 @@ Seven migrations live in `supabase/migrations/`, applied in timestamp order:
 | `20260424120000_demo_rate_limit.sql` | Service-role-only `demo_rate_limit` and `demo_global_budget` tables + atomic `demo_rate_limit_bump` and `demo_global_budget_bump` RPCs |
 | `20260530120000_phase2_entitlement_hardening.sql` | Entitlement fix: `user_subscriptions` becomes read-only to clients (RLS `FOR SELECT` only; writes are service-role / Stripe-webhook only). Also adds explicit `WITH CHECK` on the owner-writable tables, an `oracle_conversations(user_id)` index, `updated_at` triggers, and a generalized `api_global_budget` table + `api_global_budget_bump` RPC. Idempotent. |
 | `20260530130000_stripe_idempotency.sql` | `stripe_processed_events` ledger (service-role only, no policies). The webhook inserts the Stripe event id before processing so replays, retries, and out-of-order deliveries never double-write subscriptions or double-emit warehouse events. |
+| `20260530140000_public_verdicts.sql` | `public_verdicts`: the shared verdict pages at `/v/:slug`. Public read, service-role writes. |
+| `20260530150000_fleet_offer.sql` | `fleet_offer`: one row of offer overrides. Public read, written by `offer-admin`. |
+| `20260530160000_retention_and_leads.sql` | Push subscriptions, notification consent and consented demo leads. |
 
 Apply via CLI:
 
@@ -98,6 +101,14 @@ done
 | `demo-reading` | false | Date-only chart via the shared ephemeris engine; brand-voice sanitized. |
 | `transcribe-date` | false | Capped: per-fingerprint hourly rate limit + global daily budget + 6MB audio size limit + 20s timeouts. |
 | `track` | false | Public funnel-event sink. Forwards to the warehouse with the ingest secret attached. |
+| `synastry` | false | Capped two-chart verdict. |
+| `transit-timeline` | false | Weekly transit frames for the chart wheel. |
+| `tts` | false | Capped; speaks an Oracle line. |
+| `offer` | false | `offer.json` merged with the overrides in `fleet_offer`. |
+| `offer-admin` | false | Checks `FLEET_ADMIN_SECRET`; writes the overrides. |
+| `capture-lead` | false | Capped; stores consented demo leads. |
+| `lead-unsubscribe` | false | Token link; opts a lead out. |
+| `send-notifications` | false | Checks `CRON_SECRET`; sends push, the weekly email and lead emails. |
 
 The shared modules in `supabase/functions/_shared/` bundle automatically with each function that imports them:
 
