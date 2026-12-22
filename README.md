@@ -72,11 +72,11 @@ Before retirement the fleet sold from these files. No agent should sell from the
 
 | Source | What it is |
 |--------|------------|
-| [public/offer.json](public/offer.json) | The single machine-readable source of product and offer truth (pricing, ICP, positioning, sales anchors, brand voice, API contracts, attribution). Poll this; do not re-derive. |
-| [public/llms.txt](public/llms.txt) | The agent entry point. A short, plain-text brief that points to offer.json and states the honesty constraints. |
+| [public/offer.json](public/offer.json) | Says the product is retired. The last offer, of 30 May 2026, is kept under `last_offer_before_retirement`. |
+| [public/llms.txt](public/llms.txt) | The agent entry point. Says the product is retired and what to answer if asked. |
 | [docs/AGENT_BRIEFING.md](docs/AGENT_BRIEFING.md) | The deeper agent briefing: how to call the APIs, attribution tagging, and brand-voice rules. |
 
-Both were served at the domain root and are offline with the site. They still say the product is live; this README and `NOW.md` are right.
+Both were served at the domain root and are offline with the site. Both say it is retired.
 
 **Trust constraints.** Say "accurate to the arc-minute" and "verify it against any calculator". Do NOT claim Chiron or the lunar node are arc-minute exact. Do NOT invent ratings or user counts: there is no aggregate rating and no social-proof headcount on this product, and none may be reintroduced.
 
